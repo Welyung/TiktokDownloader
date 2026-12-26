@@ -1,0 +1,16 @@
+{
+  "name": "douyin-audio-downloader",
+  "version": "1.2.0",
+  "private": true,
+  "description": "抖音音频提取 / 视频下载工具（本地桌面应用，免安装便携版，零 npm 依赖）",
+  "type": "module",
+  "main": "app.mjs",
+  "scripts": {
+    "start": "node app.mjs",
+    "start:nowindow": "node app.mjs --no-window",
+    "build": "node build.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

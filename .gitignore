@@ -1,0 +1,15 @@
+# 运行时数据（设置、历史、浏览器配置、临时文件、日志）
+/data/
+
+# 打包产物
+/dist/
+
+# 第三方二进制（体积超过 GitHub 限制，由 node scripts/fetch-ffmpeg.mjs 自动下载）
+/vendor/ffmpeg/
+
+# 依赖与系统文件
+node_modules/
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
