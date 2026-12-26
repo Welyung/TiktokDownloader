@@ -57,7 +57,8 @@ jobs:
               fi
               if [ "$name" != "$ASSET" ] && [ "$name" != "$ASSET.sha256" ]; then
                 echo "remove stale asset: $name"
-                gh release delete-asset "$TAG" "$name" --yes || true
+                # 附件名以 "-" 开头，需用 -- 结束选项解析
+                gh release delete-asset "$TAG" -y -- "$name" || true
               fi
             done
             gh release upload "$TAG" "release/$ASSET" "release/$ASSET.sha256" --clobber
