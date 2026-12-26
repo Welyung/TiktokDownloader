@@ -50,12 +50,14 @@ jobs:
           cp dist/*.zip "release/$ASSET"
           (cd release && sha256sum "$ASSET" > "$ASSET.sha256")
           if gh release view "$TAG" >/dev/null 2>&1; then
-            # 删除历史遗留的异常附件，只保留本次的两个文件
-            gh release view "$TAG" --json assets -q '.assets[].name' | while read -r name; do
-              [ -z "$name" ] && continue
+            # 删除历史遗留的异常附件，只保留本次的两个文件（Windows 下 gh 输出带 CR，需先去掉）
+            gh release view "$TAG" --json assets -q '.assets[].name' | tr -d '\r' | while read -r name; do
+              if [ -z "$name" ]; then
+                continue
+              fi
               if [ "$name" != "$ASSET" ] && [ "$name" != "$ASSET.sha256" ]; then
                 echo "remove stale asset: $name"
-                gh release delete-asset "$TAG" "$name" -y || true
+                gh release delete-asset "$TAG" "$name" --yes || true
               fi
             done
             gh release upload "$TAG" "release/$ASSET" "release/$ASSET.sha256" --clobber
