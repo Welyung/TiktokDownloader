@@ -17,7 +17,7 @@
 
 ## 下载即用（免安装）
 
-到 **[Releases](https://github.com/Welyung/TiktokDownloader/releases/latest)** 页面下载 `抖音音视频下载器-vX.Y.Z-win-x64.zip`：
+到 **[Releases](https://github.com/Welyung/TiktokDownloader/releases/latest)** 页面下载 `TiktokDownloader-vX.Y.Z-win-x64.zip`：
 
 1. 解压到任意文件夹（如 `D:\抖音下载器`，不要放在 `C:\Program Files` 里）。
 2. 双击 **`启动.bat`**，稍等几秒弹出软件窗口即可使用。
@@ -130,7 +130,7 @@ node build.mjs
 | 产物 | 说明 |
 | --- | --- |
 | `抖音音视频下载器-vX.Y.Z-win-x64/` | 解压即用的绿色版文件夹（已含 `runtime/node.exe` 与 FFmpeg） |
-| `抖音音视频下载器-vX.Y.Z-win-x64.zip` | 上传到 GitHub Releases 的发布包 |
+| `抖音音视频下载器-vX.Y.Z-win-x64.zip` | 本地生成的发布包（GitHub Release 上的附件使用英文名 `TiktokDownloader-vX.Y.Z-win-x64.zip`，避免中文文件名在 CI 中丢失） |
 | `...zip.sha256` | 压缩包校验值 |
 
 打包脚本会复制当前构建所用的 `node.exe` 作为 `runtime/node.exe`（也可用环境变量 `NODE_EXE` 指定其它 64 位 Windows `node.exe`），不会打包 `data/` 等本机数据。

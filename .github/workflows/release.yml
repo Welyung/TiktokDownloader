@@ -41,12 +41,26 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -e
           VER=$(node -p "require('./package.json').version")
           TAG="v$VER"
+          # GitHub 附件名用纯英文：中文文件名经 gh CLI 在 Windows runner 上上传会丢失中文部分
+          ASSET="TiktokDownloader-${TAG}-win-x64.zip"
+          mkdir -p release
+          cp dist/*.zip "release/$ASSET"
+          (cd release && sha256sum "$ASSET" > "$ASSET.sha256")
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/*.zip dist/*.sha256 --clobber
+            # 删除历史遗留的异常附件，只保留本次的两个文件
+            gh release view "$TAG" --json assets -q '.assets[].name' | while read -r name; do
+              [ -z "$name" ] && continue
+              if [ "$name" != "$ASSET" ] && [ "$name" != "$ASSET.sha256" ]; then
+                echo "remove stale asset: $name"
+                gh release delete-asset "$TAG" "$name" -y || true
+              fi
+            done
+            gh release upload "$TAG" "release/$ASSET" "release/$ASSET.sha256" --clobber
           else
-            gh release create "$TAG" dist/*.zip dist/*.sha256 \
+            gh release create "$TAG" "release/$ASSET" "release/$ASSET.sha256" \
               --target "$GITHUB_SHA" \
               --title "抖音音视频下载器 $TAG" \
               --generate-notes
